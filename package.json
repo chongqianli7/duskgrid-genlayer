@@ -1,0 +1,21 @@
+{
+  "name": "duskgrid-genlayer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests && node --test tests/*.test.mjs",
+    "verify": "node verify.mjs",
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "genlayer-js": "2.2.1",
+    "viem": "2.58.15",
+    "@fontsource/space-grotesk": "5",
+    "@fontsource/ibm-plex-mono": "5"
+  },
+  "devDependencies": {
+    "vite": "8.4.5"
+  }
+}

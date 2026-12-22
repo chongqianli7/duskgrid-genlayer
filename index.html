@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Duskgrid — Solar dispatch arcade</title>
+  </head>
+  <body>
+    <header>
+      <div class="logo"><i></i>DUSKGRID</div>
+      <button id="how">How to play</button
+      ><button id="wallet" data-label="Link pilot">Link pilot</button>
+    </header>
+    <main>
+      <section class="vista">
+        <svg
+          id="city"
+          viewBox="0 0 1200 330"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        ></svg>
+        <div class="location">
+          <small>23.70° S 133.88° E &nbsp; / &nbsp; AU</small>
+          <h1>Outback<br />afterglow<span>.</span></h1>
+          <div>Ten hours of sun. Keep the city alive.</div>
+        </div>
+        <div class="stat">
+          <small>PROJECTED SCORE</small><strong id="score"></strong
+          ><small id="sets"></small>
+        </div>
+      </section>
+      <nav>
+        <label
+          >Solar day
+          <input
+            type="date"
+            id="day"
+            min="2024-01-01"
+            max="2024-12-28"
+            value="2024-01-06" /></label
+        ><button id="load">Load</button
+        ><button id="capture" hidden>Capture from NASA</button
+        ><a id="source" target="_blank" rel="noreferrer">NASA POWER ↗</a
+        ><small id="sync">RECORDED BOARD</small>
+      </nav>
+      <section class="console">
+        <div class="line">
+          <h2>Dispatch sequence</h2>
+          <button id="undo">Undo</button><button id="reset">Reset</button>
+        </div>
+        <div id="hours"></div>
+        <p id="detail"></p>
+        <div class="deck">
+          <div id="controls"></div>
+          <button id="submit">Post score ↗</button>
+        </div>
+      </section>
+      <aside>
+        <span id="notice" role="status">Studionet · Public leaderboard</span
+        ><a id="tx" hidden target="_blank" rel="noreferrer">Receipt ↗</a
+        ><button id="retry" hidden>Resume</button>
+      </aside>
+      <section class="ranks">
+        <div class="line">
+          <h2>Day leaders</h2>
+          <small id="count"></small>
+        </div>
+        <div id="board"></div>
+      </section>
+      <footer>
+        <a id="contract" target="_blank" rel="noreferrer"
+          >GenLayer Studionet · 61999 ↗</a
+        >
+        <span>Local solar time · Wh/m²</span>
+      </footer>
+    </main>
+    <dialog id="rules">
+      <form method="dialog">
+        <h2>Shift manual</h2>
+        <p>
+          You start with 4 charge. Each 100 Wh/m² adds 1 before dispatch, up to
+          12. Select an hour and assign a service. Your cursor advances
+          automatically.
+        </p>
+        <p>
+          Each set of one Garden, Tram and Forge earns 12 extra points, in any
+          order. Leftover charge adds a point per unit. Red hours overdraw the
+          battery and block submission.
+        </p>
+        <p>
+          Choose days 1–28 of any 2024 month. Load first. For a new day, capture
+          the NASA record with your wallet. Each ranked plan is public. Ties
+          favor the earlier run.
+        </p>
+        <button>Got it</button>
+      </form>
+    </dialog>
+    <dialog id="connect">
+      <h2>Pilot uplink</h2>
+      <p>Sign with a browser wallet on Studionet. Only test GEN is used.</p>
+      <div id="choices"></div>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

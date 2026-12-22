@@ -1,0 +1,120 @@
+{
+  "network": 61999,
+  "transactions": [
+    {
+      "hash": "0xbe570e190c46de0a091e6c880261d906b866d152b6c2bb7b1d7b8d8e35b4e62f",
+      "method": "deploy",
+      "args": [],
+      "signer": "0x11434F12697a9C51e775c228eFDBFFdf8952694e"
+    },
+    {
+      "hash": "0xdcc510474ae570703d0fd2d10bfe8582750b46a2c318568ac46d4675d1c5586e",
+      "method": "capture",
+      "args": [
+        "20240106"
+      ],
+      "signer": "0x11434F12697a9C51e775c228eFDBFFdf8952694e"
+    },
+    {
+      "hash": "0x02f7e14297ebfc75dce2dd225df3c37fb9409fb3ed720da70a11c1a33c229b8e",
+      "method": "play",
+      "args": [
+        "20240106",
+        "1122222211",
+        "civic01"
+      ],
+      "signer": "0x11434F12697a9C51e775c228eFDBFFdf8952694e"
+    },
+    {
+      "hash": "0x5bfb35e07f78946f6be55ad148b811c063893eac4f1c1aecdaa8f31b8710585b",
+      "method": "play",
+      "args": [
+        "20240106",
+        "1123231231",
+        "4f2c3238a0914b73aeab7bad155a8c33"
+      ],
+      "signer": "0xAc0408baaF9b3A57d7a08Df318A8EF99268c100e"
+    }
+  ],
+  "address": "0xDB9e3F803C1C45aA4697D2977bc9f7D5B9ac6be6",
+  "reads": [
+    {
+      "method": "board",
+      "args": [
+        "20240106"
+      ],
+      "expected": {
+        "day": "20240106",
+        "light": [
+          260,
+          423,
+          659,
+          802,
+          828,
+          789,
+          749,
+          632,
+          488,
+          318
+        ],
+        "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&longitude=133.88&latitude=-23.70&start=20240106&end=20240106&format=JSON&time-standard=LST"
+      }
+    },
+    {
+      "method": "run",
+      "args": [
+        "0x11434f12697a9c51e775c228efdbffdf8952694e",
+        "civic01"
+      ],
+      "expected": {
+        "battery": [
+          3,
+          4,
+          4,
+          6,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7
+        ],
+        "day": "20240106",
+        "number": 1,
+        "plan": "1122222211",
+        "player": "0x11434f12697a9c51e775c228efdbffdf8952694e",
+        "score": 77,
+        "sets": 0,
+        "ticket": "civic01"
+      }
+    },
+    {
+      "method": "run",
+      "args": [
+        "0xac0408baaf9b3a57d7a08df318a8ef99268c100e",
+        "4f2c3238a0914b73aeab7bad155a8c33"
+      ],
+      "expected": {
+        "battery": [
+          3,
+          4,
+          4,
+          3,
+          5,
+          3,
+          7,
+          6,
+          1,
+          1
+        ],
+        "day": "20240106",
+        "number": 2,
+        "plan": "1123231231",
+        "player": "0xac0408baaf9b3a57d7a08df318a8ef99268c100e",
+        "score": 125,
+        "sets": 3,
+        "ticket": "4f2c3238a0914b73aeab7bad155a8c33"
+      }
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  --gold: #ffbe61;
+  --line: #34344b;
+  background: #0c0d18;
+  color: #f8f6ff;
+  font:
+    16px "Space Grotesk",
+    sans-serif;
+  max-width: 1190px;
+  padding: 0 30px;
+  margin: auto;
+  color-scheme: dark;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 15px;
+  background: #191a2c;
+}
+button {
+  cursor: pointer;
+  font-weight: 700;
+}
+button:hover:not(:disabled),
+button:focus-visible {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+a {
+  color: #ffca89;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+header,
+nav,
+.line,
+aside,
+footer,
+.deck,
+.logo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+header {
+  height: 80px;
+}
+.logo,
+h2,
+label + button + a {
+  margin-right: auto;
+}
+.logo {
+  letter-spacing: 2px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.logo i {
+  display: block;
+  height: 30px;
+  width: 34px;
+  border-radius: 50%;
+  background:
+    linear-gradient(#ffca63 46%, transparent 46%),
+    repeating-linear-gradient(#ff785f 0 3px, transparent 3px 6px);
+  transform: skewX(-15deg);
+}
+#wallet {
+  border-color: #e39768;
+  color: #ffc18c;
+  background: #261c23;
+}
+#how {
+  background: none;
+  border: none;
+}
+.vista {
+  position: relative;
+  background: #221430;
+  border-radius: 21px;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 38px 4%;
+  min-height: 293px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.vista svg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.windows {
+  opacity: var(--glow);
+  transition: opacity 0.4s;
+}
+.location {
+  color: #ffe2d9;
+  text-shadow: 0 2px 6px #22112d;
+}
+h1 {
+  font-size: clamp(45px, 6vw, 76px);
+  letter-spacing: -0.065em;
+  line-height: 0.93;
+  margin: 16px 0;
+  color: #fff7eb;
+}
+h1 span,
+.stat {
+  color: var(--gold);
+}
+.stat {
+  display: grid;
+  text-align: right;
+  background: #131123cf;
+  border: 1px solid #ffffff30;
+  padding: 19px 24px;
+  border-radius: 14px;
+}
+.stat strong {
+  font-size: 65px;
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+}
+small,
+nav,
+aside,
+footer,
+#detail,
+#board button {
+  font:
+    500 12px "IBM Plex Mono",
+    monospace;
+}
+small {
+  letter-spacing: 0.05em;
+}
+nav {
+  padding: 18px 0;
+  flex-wrap: wrap;
+}
+nav input,
+nav button {
+  padding: 8px;
+}
+#sync {
+  margin-left: auto;
+  color: #9ae7dd;
+}
+.console,
+.ranks,
+dialog {
+  padding: 22px;
+  background: #141523;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: inherit;
+}
+h2 {
+  margin: 0 auto 0 0;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+}
+.line button {
+  font-size: 13px;
+  padding: 6px 12px;
+}
+#hours {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+.hour {
+  padding: 9px 0;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  background: #1b1d30;
+}
+.active {
+  border-color: var(--gold);
+  background: #322636;
+  box-shadow: 0 0 0 1px var(--gold);
+}
+.bad {
+  background: #681c32;
+  border-color: #ff556f;
+}
+.hour b {
+  color: var(--gold);
+  font-size: 13px;
+}
+.bar {
+  height: 41px;
+  width: 42%;
+  display: flex;
+  align-items: end;
+}
+.bar i {
+  width: 100%;
+  background: linear-gradient(#ffcc67, #ed6940);
+  border-radius: 4px 4px 1px 1px;
+}
+.hour small,
+#detail,
+aside,
+footer,
+#count,
+#controls small {
+  color: #bdbed9;
+}
+#detail {
+  margin: 16px 0;
+}
+.deck > * {
+  flex: 1;
+}
+#controls {
+  flex: 4;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+#controls small {
+  display: block;
+  margin-top: 3px;
+}
+#controls button {
+  padding: 9px 2px;
+}
+#submit {
+  height: 70px;
+  background: var(--gold);
+  color: #27172c;
+  border: 0;
+}
+#submit:hover {
+  color: black;
+  background: #ffda89;
+}
+.c0 strong {
+  color: #a4c5ff;
+}
+.c1 strong {
+  color: #94edac;
+}
+.c2 strong {
+  color: #ac93ff;
+}
+.c3 strong {
+  color: #ff876a;
+}
+aside,
+footer {
+  padding: 17px 4px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+#board {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+#board button {
+  text-align: left;
+}
+footer {
+  justify-content: space-between;
+}
+dialog {
+  max-width: min(92%, 440px);
+  line-height: 1.55;
+}
+dialog::backdrop {
+  background: #080815bf;
+}
+#choices button {
+  margin: 0 10px 15px 0;
+}
+@media (max-width: 760px) {
+  body {
+    padding: 0 13px;
+  }
+  .logo {
+    font-size: 15px;
+    gap: 7px;
+    letter-spacing: 1px;
+  }
+  .logo i {
+    width: 23px;
+    height: 22px;
+  }
+  header {
+    gap: 4px;
+    height: 62px;
+  }
+  header button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .vista {
+    align-items: start;
+    min-height: 265px;
+    padding: 19px;
+  }
+  .vista svg {
+    width: 124%;
+    left: -16%;
+  }
+  .location {
+    font-size: 13px;
+  }
+  .location div {
+    position: absolute;
+    bottom: 17px;
+    left: 17px;
+  }
+  .stat {
+    padding: 8px;
+    position: absolute;
+    bottom: 50px;
+    right: 13px;
+  }
+  .stat strong {
+    font-size: 35px;
+  }
+  small {
+    font-size: 10px;
+  }
+  .console,
+  .ranks {
+    padding: 12px;
+  }
+  #hours {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .hour {
+    gap: 2px;
+    padding: 5px 0;
+  }
+  .bar {
+    height: 23px;
+  }
+  h2 {
+    font-size: 17px;
+  }
+  .line {
+    gap: 5px;
+  }
+  .line button {
+    padding: 6px;
+  }
+  .deck {
+    display: block;
+  }
+  #controls {
+    gap: 5px;
+    font-size: 13px;
+  }
+  #controls small {
+    font-size: 10px;
+  }
+  #submit {
+    width: 100%;
+    margin-top: 10px;
+    height: 45px;
+  }
+  nav {
+    gap: 8px;
+  }
+  nav label {
+    font-size: 0;
+  }
+  nav input {
+    font-size: 12px;
+  }
+  #sync {
+    margin: 0;
+  }
+  #detail {
+    font-size: 11px;
+  }
+  #board button {
+    font-size: 11px;
+    padding: 9px 5px;
+  }
+}
+@media (max-width: 760px) {
+  .vista:after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, #15132a69, transparent 78%);
+  }
+}
