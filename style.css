@@ -412,3 +412,92 @@ dialog::backdrop {
     background: linear-gradient(90deg, #15132a69, transparent 78%);
   }
 }
+#feeds {
+  margin-bottom: 15px;
+  border: 1px solid var(--line);
+  background: #16182b;
+  border-radius: 13px;
+  font:
+    500 12px "IBM Plex Mono",
+    monospace;
+  color: #c4c6db;
+}
+#feeds summary {
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 13px 17px;
+  color: #9ae7dd;
+}
+#feeds summary:before {
+  content: "+";
+}
+#feeds[open] summary:before {
+  content: "−";
+}
+#feeds.held summary,
+.excess {
+  color: #ff997f;
+}
+#stats {
+  margin-left: auto;
+}
+#readings,
+#sources,
+#feeds p {
+  margin: 12px 18px 18px;
+}
+#sources {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#sources a:nth-child(2) {
+  color: #94dcff;
+}
+#sources button {
+  padding: 7px 10px;
+}
+#readings > div {
+  display: grid;
+  grid-template-columns: 55px 1fr 110px 60px;
+  gap: 9px;
+  align-items: center;
+  padding: 6px 0;
+  border-top: 1px solid #35344a;
+}
+#readings i {
+  display: block;
+  height: 5px;
+  background: #ffbc67;
+  margin: 2px 0;
+  border-radius: 2px;
+}
+#readings i + i {
+  background: #94dcff;
+}
+@media (max-width: 620px) {
+  #stats {
+    margin-left: 0;
+    font-size: 10px;
+  }
+  #readings > div {
+    grid-template-columns: 36px 1fr 74px 38px;
+    font-size: 10px;
+    gap: 4px;
+  }
+  #feeds summary {
+    font-size: 11px;
+  }
+  #sources {
+    gap: 8px;
+  }
+  #sources button {
+    font-size: 11px;
+  }
+  #sources a {
+    font-size: 10px;
+  }
+}

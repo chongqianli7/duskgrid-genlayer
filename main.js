@@ -7,10 +7,14 @@ import { reads } from "./evidence.json";
 import { simulate, services } from "./engine.mjs";
 import { skyline } from "./city.js";
 const $ = (id) => document.getElementById(id);
+let archived = false;
 let game = {
     ...reads[0].expected,
-    runs: 2,
-    leaders: [reads[2].expected, reads[1].expected],
+    runs: reads.filter((r) => r.method === "run").length,
+    leaders: reads
+      .filter((r) => r.method === "run")
+      .map((r) => r.expected)
+      .sort((a, b) => b.score - a.score),
   },
   plan = "0000000000",
   cursor = 0,
@@ -73,7 +77,22 @@ function draw() {
         (state.bad + 7) +
         ":00. Store energy or pick a lighter service.";
   $("undo").disabled = !undo.length;
-  $("submit").disabled = state.bad >= 0 || selected() !== game.day;
+  const blocked = game.status !== "OPEN";
+  $("submit").textContent = archived
+    ? "Archived"
+    : blocked
+      ? "Ranking on hold"
+      : "Post score ↗";
+  $("submit").disabled =
+    archived || blocked || state.bad >= 0 || selected() !== game.day;
+  $("recheck").disabled = archived || selected() !== game.day;
+  $("past").hidden = game.epoch <= 1;
+  if (blocked)
+    $("detail").textContent =
+      "Practice only · Sources exceed the ranked limits.";
+  if (archived)
+    $("detail").textContent =
+      "Archived scores · Load the day for the current edition.";
 }
 function edit(next, i) {
   undo.push([plan, cursor]);
@@ -105,8 +124,9 @@ $("undo").onclick = () => {
 $("reset").onclick = () => edit("0000000000", 0);
 $("how").onclick = () => $("rules").showModal();
 const selected = () => $("day").value.replaceAll("-", "");
-function show(data, live) {
-  if (data.day !== game.day) {
+function show(data, live, historic = false) {
+  archived = historic;
+  if (data.day !== game.day || data.epoch !== game.epoch) {
     plan = "0000000000";
     cursor = 0;
     undo = [];
@@ -115,6 +135,49 @@ function show(data, live) {
   $("capture").hidden = true;
   $("sync").textContent = (live ? "FINALIZED" : "SNAPSHOT") + " · " + game.day;
   $("source").href = game.url;
+  $("era").href = game.archive;
+  $("gate").textContent =
+    (archived ? "ARCHIVED · " : "") +
+    game.status +
+    "  /  Edition " +
+    game.epoch +
+    "  ·  Solar sources";
+  $("stats").textContent =
+    "Peak gap " + game.peak + "  ·  Total " + game.spread + " Wh/m²";
+  $("feeds").classList.toggle("held", game.status === "HELD");
+  $("feeds").open = game.status === "HELD";
+  $("readings").replaceChildren(
+    ...game.power.map((value, i) => {
+      const row = document.createElement("div");
+      const other = game.era[i],
+        diff = Math.abs(value - other);
+      const label = document.createElement("span");
+      label.textContent = (7 + i).toString().padStart(2, "0") + ":00";
+      const bars = document.createElement("div");
+      for (const [n, title] of [
+        [value, "POWER"],
+        [other, "ERA5"],
+      ]) {
+        const bar = document.createElement("i");
+        bar.style.width = n / 15 + "%";
+        bar.title = title + " " + n;
+        bars.append(bar);
+      }
+      const reading = document.createElement("span");
+      reading.textContent = value + " / " + other;
+      const delta = document.createElement("b");
+      delta.textContent = "Δ " + diff;
+      if (diff > 250) delta.className = "excess";
+      row.append(label, bars, reading, delta);
+      return row;
+    }),
+  );
+  const path = new URL(location.href);
+  path.searchParams.set("day", game.day);
+  if (archived) path.searchParams.set("epoch", String(game.epoch));
+  else path.searchParams.delete("epoch");
+  if (live) history.replaceState(null, "", path);
+
   $("count").textContent = game.runs + " RUN" + (game.runs === 1 ? "" : "S");
   $("board").replaceChildren(
     ...game.leaders.map((r, i) => {
@@ -131,24 +194,36 @@ function show(data, live) {
       return b;
     }),
   );
-  if (!game.runs) $("board").textContent = "Be the first to post a score.";
+  if (!game.runs)
+    $("board").textContent =
+      game.status === "HELD"
+        ? "Rankings paused until the solar sources agree within limits."
+        : archived
+          ? "No scores in this edition."
+          : "Be the first to post a score.";
   draw();
 }
-async function load() {
+async function load(epoch = 0) {
   const day = selected(),
     token = ++seq;
   if (!/^2024(0[1-9]|1[0-2])(0[1-9]|1[0-9]|2[0-8])$/.test(day))
     throw Error("Choose day 1–28 in 2024.");
   $("sync").textContent = "READING " + day;
-  const data = await read("board", day);
+  const data = epoch
+    ? await read("edition", day, epoch)
+    : await read("board", day);
   if (token !== seq) return;
   if (!data) {
+    if (epoch) {
+      $("sync").textContent = "EDITION NOT FOUND · SHOWING " + game.day;
+      return;
+    }
     $("capture").hidden = false;
     $("sync").textContent = "NOT CAPTURED · SHOWING " + game.day;
     draw();
     return;
   }
-  show(data, true);
+  show(data, true, !!epoch);
 }
 $("day").onchange = () => {
   seq++;
@@ -156,25 +231,59 @@ $("day").onchange = () => {
   $("sync").textContent = "SHOWING " + game.day + " · LOAD TO SWITCH";
   draw();
 };
-$("load").onclick = () => load().catch(fail);
+function onError(e) {
+  $("sync").textContent = "LAST VIEW · " + game.day;
+  fail(e);
+}
+function selectDay(day, epoch = 0) {
+  $("day").value = day.slice(0, 4) + "-" + day.slice(4, 6) + "-" + day.slice(6);
+  $("day").onchange();
+  load(epoch).catch(onError);
+}
+$("example").onclick = () => selectDay("20240218");
+$("home").onclick = () => selectDay("20240106");
+$("recheck").onclick = () => write("refresh", [game.day, game.epoch]);
+$("past").onclick = () => selectDay(game.day, game.epoch - 1);
+$("load").onclick = () => load().catch(onError);
 $("capture").onclick = () => write("capture", [selected()]);
 $("submit").onclick = () =>
-  write("play", [game.day, plan, crypto.randomUUID().replaceAll("-", "")]);
+  write("play", [
+    game.day,
+    game.epoch,
+    plan,
+    crypto.randomUUID().replaceAll("-", ""),
+  ]);
 setup(async ({ method, args, signer }) => {
-  const [day, p, ticket] = args;
+  const [day, epoch, p, ticket] = args;
+  let run;
   if (method === "play") {
-    const run = await read("run", signer, ticket);
-    if (run?.plan !== p || run.day !== day || run.player !== signer)
+    run = await read("run", signer, ticket);
+    if (
+      run?.plan !== p ||
+      run.day !== day ||
+      run.epoch !== epoch ||
+      run.player !== signer ||
+      run.ticket !== ticket
+    )
       throw Error("Run unavailable. Resume to recheck.");
   }
   const data = await read("board", day);
   if (data?.day !== day || data.light.length !== 10)
     throw Error("Day unavailable. Resume to recheck.");
+  if (method === "play") {
+    const frozen = await read("edition", day, epoch);
+    if (!frozen || simulate(frozen.light, p).score !== run.score)
+      throw Error("Score mismatch. Resume to recheck.");
+  }
   seq++;
   $("day").value = day.slice(0, 4) + "-" + day.slice(4, 6) + "-" + day.slice(6);
   show(data, true);
 });
 show(game, false);
-load().catch(() => {
-  $("sync").textContent = "OFFLINE SNAPSHOT · " + game.day;
-});
+const query = new URL(location.href).searchParams;
+const initial = query.get("day") || game.day;
+const edition = Number(query.get("epoch"));
+selectDay(
+  /^2024[0-9]{4}$/.test(initial) ? initial : game.day,
+  Number.isSafeInteger(edition) && edition > 0 ? edition : 0,
+);

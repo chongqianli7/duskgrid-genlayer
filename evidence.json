@@ -2,50 +2,108 @@
   "network": 61999,
   "transactions": [
     {
-      "hash": "0xbe570e190c46de0a091e6c880261d906b866d152b6c2bb7b1d7b8d8e35b4e62f",
+      "hash": "0xe5e70ac2c8bffc61fa5c262608d4dc3ae66f965d11c4c00bf26f2cc51ee19e30",
       "method": "deploy",
       "args": [],
-      "signer": "0x11434F12697a9C51e775c228eFDBFFdf8952694e"
+      "signer": "0x59511Df38562036b04C982a4509B804c9f51d49f"
     },
     {
-      "hash": "0xdcc510474ae570703d0fd2d10bfe8582750b46a2c318568ac46d4675d1c5586e",
+      "hash": "0x5963709fa55246572d3a200c39f70e5af17683c3091e31becdaa9710906450d4",
       "method": "capture",
       "args": [
         "20240106"
       ],
-      "signer": "0x11434F12697a9C51e775c228eFDBFFdf8952694e"
+      "signer": "0x59511Df38562036b04C982a4509B804c9f51d49f"
     },
     {
-      "hash": "0x02f7e14297ebfc75dce2dd225df3c37fb9409fb3ed720da70a11c1a33c229b8e",
+      "hash": "0xd5e1a91ce3b675c63fdb8344bfb164cdb7db51809f82f62a115849e2d487cd45",
+      "method": "capture",
+      "args": [
+        "20240218"
+      ],
+      "signer": "0x59511Df38562036b04C982a4509B804c9f51d49f"
+    },
+    {
+      "hash": "0x5c22b4d80b0049e863bf943e6ca2a7701eabbf7ad21083868b90262ad665f43d",
+      "method": "refresh",
+      "args": [
+        "20240106",
+        1
+      ],
+      "signer": "0x59511Df38562036b04C982a4509B804c9f51d49f"
+    },
+    {
+      "hash": "0x9410549b8f5c0c58d48b5f45d8758eb65d5897f9242d61a0b9c232152c489694",
       "method": "play",
       "args": [
         "20240106",
+        1,
         "1122222211",
-        "civic01"
+        "civic02"
       ],
-      "signer": "0x11434F12697a9C51e775c228eFDBFFdf8952694e"
+      "signer": "0x59511Df38562036b04C982a4509B804c9f51d49f"
     },
     {
-      "hash": "0x5bfb35e07f78946f6be55ad148b811c063893eac4f1c1aecdaa8f31b8710585b",
+      "hash": "0xcdc67d13a43f9a599003a89781ec5668530b97c98655e096716edf463642cdab",
       "method": "play",
       "args": [
         "20240106",
-        "1123231231",
-        "4f2c3238a0914b73aeab7bad155a8c33"
+        1,
+        "1123231230",
+        "beacon02"
       ],
-      "signer": "0xAc0408baaF9b3A57d7a08Df318A8EF99268c100e"
+      "signer": "0x0C2a908e04518efded098414e00A77B992a46847"
+    },
+    {
+      "hash": "0x8cd15bd90e4634893467c1f97ec99ff78829b8b011d03a15dc8a01c742201c91",
+      "signer": "0xE265fE863D3104805d63a4CF20970C1E44b34904",
+      "args": [
+        "20240106",
+        1,
+        "1123231230",
+        "e92fe09f7b06425586f96d70a3d678ba"
+      ],
+      "method": "play"
     }
   ],
-  "address": "0xDB9e3F803C1C45aA4697D2977bc9f7D5B9ac6be6",
+  "address": "0x9Dd211464086eD6a2a3829f7167755df314e2F8d",
   "reads": [
     {
-      "method": "board",
+      "method": "edition",
       "args": [
-        "20240106"
+        "20240106",
+        1
       ],
       "expected": {
+        "archive": "https://archive-api.open-meteo.com/v1/archive?latitude=-23.7&longitude=133.88&start_date=2024-01-05&end_date=2024-01-06&hourly=shortwave_radiation&models=era5&timezone=GMT",
         "day": "20240106",
+        "epoch": 1,
+        "era": [
+          365,
+          564,
+          767,
+          913,
+          902,
+          927,
+          881,
+          659,
+          312,
+          264
+        ],
         "light": [
+          260,
+          423,
+          659,
+          802,
+          828,
+          789,
+          749,
+          632,
+          312,
+          264
+        ],
+        "peak": 176,
+        "power": [
           260,
           423,
           659,
@@ -57,14 +115,68 @@
           488,
           318
         ],
-        "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&longitude=133.88&latitude=-23.70&start=20240106&end=20240106&format=JSON&time-standard=LST"
+        "spread": 1066,
+        "status": "OPEN",
+        "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&longitude=133.88&latitude=-23.70&start=20240105&end=20240106&format=JSON&time-standard=UTC"
+      }
+    },
+    {
+      "method": "edition",
+      "args": [
+        "20240218",
+        1
+      ],
+      "expected": {
+        "archive": "https://archive-api.open-meteo.com/v1/archive?latitude=-23.7&longitude=133.88&start_date=2024-02-17&end_date=2024-02-18&hourly=shortwave_radiation&models=era5&timezone=GMT",
+        "day": "20240218",
+        "epoch": 1,
+        "era": [
+          200,
+          358,
+          529,
+          620,
+          746,
+          742,
+          746,
+          577,
+          372,
+          165
+        ],
+        "light": [
+          132,
+          250,
+          425,
+          548,
+          603,
+          529,
+          438,
+          476,
+          372,
+          165
+        ],
+        "peak": 308,
+        "power": [
+          132,
+          250,
+          425,
+          548,
+          603,
+          529,
+          438,
+          476,
+          380,
+          225
+        ],
+        "spread": 1185,
+        "status": "HELD",
+        "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&longitude=133.88&latitude=-23.70&start=20240217&end=20240218&format=JSON&time-standard=UTC"
       }
     },
     {
       "method": "run",
       "args": [
-        "0x11434f12697a9c51e775c228efdbffdf8952694e",
-        "civic01"
+        "0x59511df38562036b04c982a4509b804c9f51d49f",
+        "civic02"
       ],
       "expected": {
         "battery": [
@@ -76,23 +188,24 @@
           6,
           6,
           6,
-          7,
-          7
+          6,
+          5
         ],
         "day": "20240106",
+        "epoch": 1,
         "number": 1,
         "plan": "1122222211",
-        "player": "0x11434f12697a9c51e775c228efdbffdf8952694e",
-        "score": 77,
+        "player": "0x59511df38562036b04c982a4509b804c9f51d49f",
+        "score": 75,
         "sets": 0,
-        "ticket": "civic01"
+        "ticket": "civic02"
       }
     },
     {
       "method": "run",
       "args": [
-        "0xac0408baaf9b3a57d7a08df318a8ef99268c100e",
-        "4f2c3238a0914b73aeab7bad155a8c33"
+        "0x0c2a908e04518efded098414e00a77b992a46847",
+        "beacon02"
       ],
       "expected": {
         "battery": [
@@ -104,16 +217,46 @@
           3,
           7,
           6,
-          1,
-          1
+          0,
+          2
         ],
         "day": "20240106",
+        "epoch": 1,
         "number": 2,
-        "plan": "1123231231",
-        "player": "0xac0408baaf9b3a57d7a08df318a8ef99268c100e",
-        "score": 125,
+        "plan": "1123231230",
+        "player": "0x0c2a908e04518efded098414e00a77b992a46847",
+        "score": 122,
         "sets": 3,
-        "ticket": "4f2c3238a0914b73aeab7bad155a8c33"
+        "ticket": "beacon02"
+      }
+    },
+    {
+      "method": "run",
+      "args": [
+        "0xe265fe863d3104805d63a4cf20970c1e44b34904",
+        "e92fe09f7b06425586f96d70a3d678ba"
+      ],
+      "expected": {
+        "battery": [
+          3,
+          4,
+          4,
+          3,
+          5,
+          3,
+          7,
+          6,
+          0,
+          2
+        ],
+        "day": "20240106",
+        "epoch": 1,
+        "number": 3,
+        "plan": "1123231230",
+        "player": "0xe265fe863d3104805d63a4cf20970c1e44b34904",
+        "score": 122,
+        "sets": 3,
+        "ticket": "e92fe09f7b06425586f96d70a3d678ba"
       }
     }
   ]

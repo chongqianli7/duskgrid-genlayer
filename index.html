@@ -39,10 +39,26 @@
             max="2024-12-28"
             value="2024-01-06" /></label
         ><button id="load">Load</button
-        ><button id="capture" hidden>Capture from NASA</button
-        ><a id="source" target="_blank" rel="noreferrer">NASA POWER ↗</a
+        ><button id="capture" hidden>Capture both feeds</button
+        ><button id="example">Held day</button
+        ><button id="home">Opening day</button
         ><small id="sync">RECORDED BOARD</small>
       </nav>
+
+      <details id="feeds">
+        <summary><span id="gate"></span><span id="stats"></span></summary>
+        <div id="sources">
+          <a id="source" target="_blank" rel="noreferrer">NASA POWER ↗</a>
+          <a id="era" target="_blank" rel="noreferrer">ERA5 via Open-Meteo ↗</a>
+          <button id="recheck">Recheck sources</button>
+          <button id="past" hidden>Previous edition</button>
+        </div>
+        <p>
+          Each bar compares the same hour in Wh/m². The lower reading powers the
+          grid. Rankings pause above a 250 peak gap or 1,100 total gap.
+        </p>
+        <div id="readings"></div>
+      </details>
       <section class="console">
         <div class="line">
           <h2>Dispatch sequence</h2>
@@ -71,7 +87,7 @@
         <a id="contract" target="_blank" rel="noreferrer"
           >GenLayer Studionet · 61999 ↗</a
         >
-        <span>Local solar time · Wh/m²</span>
+        <span>Game time UTC+09 · Wh/m²</span>
       </footer>
     </main>
     <dialog id="rules">
@@ -89,8 +105,9 @@
         </p>
         <p>
           Choose days 1–28 of any 2024 month. Load first. For a new day, capture
-          the NASA record with your wallet. Each ranked plan is public. Ties
-          favor the earlier run.
+          both solar records with your wallet. Only OPEN editions accept scores.
+          A new energy budget starts a fresh ranking and preserves earlier
+          results. Each ranked plan is public. Ties favor the earlier run.
         </p>
         <button>Got it</button>
       </form>

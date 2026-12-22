@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { simulate } from "../engine.mjs";
-const [board, ...runs] = JSON.parse(fs.readFileSync("evidence.json")).reads.map(
-  (r) => r.expected,
-);
+const { reads } = JSON.parse(fs.readFileSync("evidence.json"));
+const board = reads[0].expected,
+  runs = reads.filter((x) => x.method === "run").map((x) => x.expected);
 test("replays the committed score, battery and sets for each recorded run", () => {
   for (const { plan, score, sets, battery } of runs)
     assert.deepEqual(simulate(board.light, plan), {
